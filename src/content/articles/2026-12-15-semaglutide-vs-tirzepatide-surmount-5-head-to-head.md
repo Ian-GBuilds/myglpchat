@@ -4,6 +4,8 @@ dek: "For years, patients compared Ozempic and Zepbound across separate trials. 
 date: 2026-12-15
 category: research-updates
 featured: true
+hero: /assets/art/lead-surmount.jpg
+heroAlt: "Editorial illustration of an architectural balance scale weighing two glass vessels with botanical and molecular motifs."
 tags:
   - semaglutide
   - tirzepatide

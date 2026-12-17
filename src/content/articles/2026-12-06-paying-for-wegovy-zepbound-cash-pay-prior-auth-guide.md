@@ -3,6 +3,8 @@ title: "Paying for Wegovy or Zepbound in 2026: Prior Authorizations, Plan Exclus
 dek: "The $1,000+ retail list price is rarely what people actually pay—but knowing whether you face a paperwork hurdle or a hard plan exclusion changes every move you make next."
 date: 2026-12-06
 category: access-cost
+hero: /assets/art/art-access-cost.jpg
+heroAlt: "Editorial illustration of folded paperwork, an open doorway with a key, and a glass vial."
 tags:
   - insurance
   - prior-authorization

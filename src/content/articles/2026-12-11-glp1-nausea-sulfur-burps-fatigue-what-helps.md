@@ -3,6 +3,8 @@ title: "Nausea, Sulfur Burps, and Shot-Day Fatigue: What Actually Helps Between 
 dek: "Most GLP-1 side effects follow a predictable 72-hour pharmacokinetic window. Matching meal size, fat content, and hydration to that curve solves more than most home remedies."
 date: 2026-12-11
 category: side-effects
+hero: /assets/art/art-side-effects.jpg
+heroAlt: "Editorial illustration of a seven-day wave passing through a sundial and teacup."
 tags:
   - side-effects
   - nausea

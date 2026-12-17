@@ -3,6 +3,8 @@ title: "Stopping a GLP-1: What Trials Show About Weight Regain—and How Mainten
 dek: "Abruptly quitting semaglutide or tirzepatide usually brings appetite back within weeks. Here is what STEP 1 Extension and SURMOUNT-4 actually found, plus the maintenance approaches clinicians are using now."
 date: 2026-11-12
 category: research-updates
+hero: /assets/art/art-maintenance.jpg
+heroAlt: "Editorial illustration of balanced geometric stone cairns and botanical stems."
 tags:
   - maintenance
   - weight-regain

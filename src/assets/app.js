@@ -569,6 +569,87 @@
     renderPK();
   });
 
+  // Coverage & PBM Phone-Script Decision Finder
+  document.querySelectorAll("[data-decision-finder]").forEach(function (root) {
+    var dataEl = root.querySelector("script[data-decision-json]");
+    if (!dataEl) return;
+    var paths;
+    try {
+      paths = JSON.parse(dataEl.textContent);
+    } catch (_) {
+      return;
+    }
+
+    var ins = "commercial";
+    var reason = "weight";
+
+    var headEl = root.querySelector("[data-dec-headline]");
+    var rangeEl = root.querySelector("[data-dec-range]");
+    var sumEl = root.querySelector("[data-dec-summary]");
+    var stepsEl = root.querySelector("[data-dec-steps]");
+    var scriptEl = root.querySelector("[data-dec-script]");
+    var saveBtn = root.querySelector("[data-dec-save]");
+    var copyBtn = root.querySelector("[data-copy-script]");
+
+    function renderDecision() {
+      var key = ins + ":" + reason;
+      var data = paths[key] || paths["commercial:weight"];
+      if (!data) return;
+      if (headEl) headEl.textContent = data.headline;
+      if (rangeEl) rangeEl.textContent = data.range;
+      if (sumEl) sumEl.textContent = data.summary;
+      if (stepsEl) {
+        stepsEl.innerHTML = data.steps
+          .map(function (s) {
+            return "<li>" + escapeHtml(s) + "</li>";
+          })
+          .join("");
+      }
+      if (scriptEl) scriptEl.textContent = data.script;
+      if (saveBtn) {
+        saveBtn.setAttribute("data-prep-id", "coverage-" + key);
+        saveBtn.setAttribute("data-prep-text", data.headline + " — " + data.script);
+      }
+
+      root.querySelectorAll("[data-dec-ins]").forEach(function (b) {
+        var on = b.getAttribute("data-dec-ins") === ins;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      root.querySelectorAll("[data-dec-reason]").forEach(function (b) {
+        var on = b.getAttribute("data-dec-reason") === reason;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      syncPrepUI();
+    }
+
+    root.querySelectorAll("[data-dec-ins]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        ins = b.getAttribute("data-dec-ins");
+        renderDecision();
+      });
+    });
+    root.querySelectorAll("[data-dec-reason]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        reason = b.getAttribute("data-dec-reason");
+        renderDecision();
+      });
+    });
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = scriptEl ? scriptEl.textContent : "";
+        if (text && navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Phone script copied to clipboard");
+          });
+        }
+      });
+    }
+
+    renderDecision();
+  });
+
   // Archive Page Category + Keyword Filter
   var archiveRoot = document.querySelector("[data-archive-root]");
   if (archiveRoot) {
